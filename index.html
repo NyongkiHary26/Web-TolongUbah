@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolong ubah: PDF, dokumen, dan transkrip audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#4A5FE0;--ink:#161A33;--muted:#5B607A;--soft:#F4F4FE;--line:#E6E7F6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#DADAFC;color:var(--ink);font:400 14px/1.45 'Red Hat Display',system-ui,sans-serif;padding:32px 20px}
+h1,h2,h3{margin:0;line-height:1.2}h2{font-size:1.15rem;margin:24px 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:40px;padding:8px 16px;background:var(--soft);font-weight:700;transition:transform .15s,box-shadow .2s}
+button:hover{box-shadow:0 8px 18px -8px #4a5fe099;transform:translateY(-1px)}button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.shell{max-width:1360px;margin:auto;background:#fff;border-radius:40px;box-shadow:0 40px 60px -30px #4a5fe080;display:grid;grid-template-columns:200px minmax(0,1fr) 270px;overflow:hidden}
+.side{padding:32px 0}.brand{font-size:1.45rem;font-weight:800;padding:0 28px 28px}.brand b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:1rem;margin-right:8px}
+nav button{display:block;width:100%;text-align:left;background:none;border-radius:0;padding:12px 28px;color:var(--muted);border-right:4px solid transparent}
+nav button[aria-current]{background:var(--soft);color:var(--blue);border-color:var(--blue)}
+main{background:#F5F5FD;padding:28px 32px;min-width:0}.right{padding:28px 22px}
+.field,input[type=text],input[type=password],input[type=search],input[type=number],select,textarea{border:1px solid #8388A8;background:#fff;border-radius:8px;padding:9px 12px;min-height:40px;max-width:100%}
+#search{width:100%}
+.hero{margin-top:22px;background:var(--blue);color:#fff;border-radius:14px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 18px 24px -16px #4a5fe0}
+.hero p{margin:6px 0 18px;max-width:44ch}.hero button{margin:0 8px 6px 0;background:#fff;color:var(--blue)}
+.art{width:150px;height:120px;flex:none;position:relative}
+.art i{position:absolute;width:82px;height:104px;border-radius:10px;background:#ffffff55;left:8px;top:14px;transform:rotate(-14deg)}
+.art i+i{background:#fff;left:52px;top:6px;transform:rotate(8deg);box-shadow:0 10px 20px #0003}
+.art i+i::after{content:"MD";position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);font:800 1.5rem 'Red Hat Display';font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{background:#fff;min-height:132px;padding:16px 10px;border-radius:12px;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;box-shadow:0 10px 20px -16px #4a5fe0}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 24px -14px #4a5fe0aa}
+.card small{color:var(--muted);font-weight:500;font-size:.76rem}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.72rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted);font-weight:500}tbody tr:hover{background:var(--blue);color:#fff}
+.panel{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:16px}.panel p{margin:6px 0 12px;color:var(--muted)}
+.view{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.box{background:#fff;border-radius:14px;padding:22px;margin-top:16px}
+.drop{display:block;text-align:center;padding:34px 14px;border:2px dashed var(--blue);border-radius:12px;background:var(--soft);cursor:pointer;transition:transform .15s}
+.drop.over{transform:scale(1.02);border-style:solid;background:#E4E6FF}.drop:focus-within{outline:3px solid var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label.opt{display:grid;gap:4px;font-weight:700}
+textarea{width:100%;min-height:260px;margin-top:12px}
+progress{width:100%;margin-top:12px;accent-color:var(--blue)}
+canvas.pad{border:2px dashed #8388A8;border-radius:8px;width:320px;max-width:100%;height:120px;touch-action:none;background:#fff}
+@media(max-width:1100px){.shell{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1}}
+@media(max-width:700px){body{padding:0}.shell{display:block;border-radius:0}.side{padding:16px 0 0}.brand{padding:0 16px 8px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto;padding:12px 14px;border-right:0;border-bottom:3px solid transparent}main,.right{padding:16px}.art{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="side"><div class="brand"><b>T</b>Tolong ubah</div><nav id="nav" aria-label="Kategori"></nav></header>
+<main>
+  <input type="search" id="search" placeholder="Cari alat, misalnya pdf ke word" aria-label="Cari alat">
+  <div id="home" class="view">
+    <div class="hero" id="hero"><div><h1>Mau ubah berkas apa?</h1><p>PDF, dokumen, dan audio diproses di perangkat Anda. Pilih alat lalu masukkan berkas.</p><button data-go="pdf2word">PDF ke Word</button><button data-go="transcribe">Transkrip audio</button></div><div class="art" aria-hidden="true"><i></i><i></i></div></div>
+    <div id="catalog"></div>
+    <section id="histBox"><h2>Riwayat konversi</h2><table><thead><tr><th>Berkas</th><th>Alat</th><th>Status</th></tr></thead><tbody id="hist"></tbody></table><button id="wipe">Hapus riwayat</button></section>
+  </div>
+  <div id="work" class="view" hidden>
+    <div class="box"><button id="back">Kembali</button><h2 id="title" tabindex="-1"></h2><p id="desc"></p>
+      <div id="form"></div>
+      <progress id="bar" hidden aria-label="Kemajuan"></progress><p id="msg" role="status"></p>
+      <div id="out"></div>
+    </div>
+  </div>
+</main>
+<aside class="right">
+  <div class="panel"><h3>Rekam langsung</h3><p>Bicara, teksnya muncul saat itu juga.</p><button class="primary" data-go="mic">Buka mikrofon</button></div>
+  <div class="panel"><h3>Audio atau video</h3><p>Unggah rekaman, hasilnya bisa disalin atau diunduh .txt.</p><button class="primary" data-go="transcribe">Unggah rekaman</button></div>
+  <div class="panel"><h3>Dokumen ke .md</h3><p>PDF, Word, Excel, CSV, PPT, dan HTML dalam satu menu.</p><button class="primary" data-go="doc2md">Pilih dokumen</button></div>
+</aside>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/', NPM = 'https://cdn.jsdelivr.net/npm/';
+const LIB = {
+  pdf: CDN + 'pdf.js/3.11.174/pdf.min.js',
+  mammoth: CDN + 'mammoth/1.8.0/mammoth.browser.min.js',
+  xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+  zip: CDN + 'jszip/3.10.1/jszip.min.js',
+  edit: NPM + '@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js',
+  canvas: CDN + 'html2canvas/1.4.1/html2canvas.min.js',
+  pptx: NPM + 'pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
+};
+const loaded = {};
+const load = key => loaded[key] ??= new Promise((ok, fail) => {
+  const s = el('script', { src: LIB[key], onload: ok });
+  s.onerror = () => { delete loaded[key]; s.remove(); fail(new Error('Pustaka gagal dimuat. Periksa internet lalu coba lagi.')); };
+  document.head.append(s);
+});
+const table = rows => {
+  if (!rows.length) return '';
+  const width = rows.reduce((max, r) => Math.max(max, r.length), 0);
+  const line = r => '| ' + Array.from({ length: width }, (_, i) =>
+    String(r[i] ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')).join(' | ') + ' |';
+  return [line(rows[0]), line(Array(width).fill('---')), ...rows.slice(1).map(line)].join('\n');
+};
+
+function htmlToMd(node) {
+  if (node.nodeType === 3) return node.textContent;
+  const tag = node.nodeName;
+  if (tag === 'TABLE') return '\n\n' + table([...node.rows].map(r => [...r.cells].map(c => c.textContent.trim()))) + '\n\n';
+  const inner = [...node.childNodes].map(htmlToMd).join('');
+  if (/^H[1-6]$/.test(tag)) return `\n\n${'#'.repeat(+tag[1])} ${inner}\n\n`;
+  if (tag === 'LI') return `\n${node.parentNode.nodeName === 'OL' ? '1.' : '-'} ${inner.trim().replace(/\n/g, '\n  ')}`;
+  if (tag === 'P') return `\n\n${inner}\n\n`;
+  if (tag === 'BR') return '\n';
+  if (tag === 'STRONG' && inner.trim()) return `**${inner}**`;
+  if (tag === 'EM' && inner.trim()) return `*${inner}*`;
+  if (tag === 'A' && node.getAttribute('href')) return `[${inner}](${node.getAttribute('href')})`;
+  return tag === 'UL' || tag === 'OL' ? `\n${inner}\n` : inner;
+}
+
+async function fromPdf(file, opt, progress) {
+  await load('pdf');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
+  // isEvalSupported:false menutup celah eksekusi skrip pada pdf.js 3.x (CVE-2024-4367)
+  const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+  const m = opt.range.match(/^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/);
+  if (opt.range.trim() && !m) throw new Error('Rentang halaman tidak valid. Contoh: 1-5.');
+  const first = m ? +m[1] : 1, last = m ? Math.min(+(m[2] || m[1]), doc.numPages) : doc.numPages;
+  if (first < 1 || first > last) throw new Error(`Rentang di luar dokumen (${doc.numPages} halaman).`);
+  const pages = [];
+  for (let n = first; n <= last; n++) {
+    const { items } = await (await doc.getPage(n)).getTextContent();
+    const sizes = items.filter(i => i.str.trim()).map(i => i.height).sort((a, b) => a - b);
+    const body = sizes[sizes.length >> 1] || 0;
+    let text = '', line = '', size = 0;
+    const flush = () => {
+      if (line.trim()) text += (size > body * 1.25 ? '## ' : '') + line.trim() + '\n';
+      line = ''; size = 0;
+    };
+    for (const i of items) {
+      line += i.str; size = Math.max(size, i.height);
+      if (i.hasEOL) flush();
+    }
+    flush();
+    if (text) pages.push(text);
+    progress((n - first + 1) / (last - first + 1));
+  }
+  if (!pages.length) throw new Error('Tidak ada teks. PDF ini kemungkinan hasil pindaian dan butuh OCR.');
+  return pages.join('\n---\n\n');
+}
+
+async function fromWord(file) {
+  await load('mammoth');
+  const { value } = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() },
+    { convertImage: mammoth.images.imgElement(async () => ({ src: '' })) });
+  return htmlToMd(new DOMParser().parseFromString(value, 'text/html').body).replace(/\n{3,}/g, '\n\n').trim();
+}
+
+async function fromSheet(file) {
+  await load('xlsx');
+  const csv = /\.csv$/i.test(file.name);
+  const wb = XLSX.read(csv ? await file.text() : await file.arrayBuffer(), { type: csv ? 'string' : 'array', raw: csv });
+  return wb.SheetNames.map(name => {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: '', blankrows: false });
+    return (csv ? '' : `## ${name}\n\n`) + table(rows);
+  }).join('\n\n');
+}
+
+async function fromSlides(file) {
+  await load('zip');
+  const zip = await JSZip.loadAsync(file);
+  const num = p => +p.match(/(\d+)\.xml$/)[1];
+  const slides = Object.keys(zip.files).filter(p => /^ppt\/slides\/slide\d+\.xml$/.test(p)).sort((a, b) => num(a) - num(b));
+  if (!slides.length) throw new Error('Slide tidak ditemukan. Pastikan berkas berformat .pptx.');
+  const out = await Promise.all(slides.map(async (path, i) => {
+    const xml = new DOMParser().parseFromString(await zip.file(path).async('string'), 'application/xml');
+    const paras = [...xml.getElementsByTagName('a:p')]
+      .map(p => [...p.getElementsByTagName('a:t')].map(t => t.textContent).join('')).filter(Boolean);
+    return `## Slide ${i + 1}\n\n${paras.map(p => '- ' + p).join('\n')}`;
+  }));
+  return out.join('\n\n');
+}
+
+const workerCode = `
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+env.allowLocalModels = false;
+let run, current;
+onmessage = async ({ data }) => {
+  try {
+    if (current !== data.model) {
+      run = await pipeline('automatic-speech-recognition', data.model, {
+        progress_callback: p => p.status === 'progress' && postMessage({ load: p.progress / 100 })
+      });
+      current = data.model;
+    }
+    postMessage({ working: true });
+    postMessage({ result: await run(data.audio, { language: data.lang, task: 'transcribe',
+      return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 }) });
+  } catch (e) { postMessage({ error: e.message }); }
+};`;
+
+let worker;
+async function fromAudio(file, opt, progress) {
+  const ctx = new AudioContext({ sampleRate: 16000 });
+  let buf;
+  try { buf = await ctx.decodeAudioData(await file.arrayBuffer()); }
+  catch { throw new Error('Browser tidak bisa membaca audio ini. Coba Chrome atau Edge, atau ubah ke .wav.'); }
+  finally { ctx.close(); }
+  const audio = buf.getChannelData(0).slice();
+  if (buf.numberOfChannels > 1) {
+    const right = buf.getChannelData(1);
+    audio.forEach((v, i) => audio[i] = (v + right[i]) / 2);
+  }
+  worker ??= new Worker(URL.createObjectURL(new Blob([workerCode], { type: 'text/javascript' })), { type: 'module' });
+  const result = await new Promise((ok, fail) => {
+    const stop = msg => { worker.terminate(); worker = null; fail(new Error(msg)); };
+    worker.onerror = () => stop('Mesin transkripsi gagal dimuat. Periksa internet.');
+    worker.onmessage = ({ data }) => {
+      if (data.load != null) progress(data.load, 'Mengunduh model');
+      if (data.working) progress(null, 'Mentranskripsi');
+      if (data.result) ok(data.result);
+      if (data.error) stop(data.error);
+    };
+    worker.postMessage({ audio, model: opt.model, lang: opt.lang }, [audio.buffer]);
+  });
+  const clock = s => new Date((s || 0) * 1000).toISOString().slice(11, 19);
+  if (!result.text.trim()) throw new Error('Tidak ada ucapan yang terdeteksi.');
+  return opt.stamp
+    ? result.chunks.map(c => `[${clock(c.timestamp[0])}] ${c.text.trim()}`).join('\n\n')
+    : result.text.trim();
+}
+
+const CONVERT = { pdf: fromPdf, docx: fromWord, xlsx: fromSheet, xls: fromSheet, csv: fromSheet, pptx: fromSlides, txt: f => f.text(), md: f => f.text(), html: async f => htmlToMd(new DOMParser().parseFromString(await f.text(), "text/html").body) };
+
+const AUDIO = 'mp3 opus ogg wav m4a flac webm mp4 aac';
+AUDIO.split(' ').forEach(e => CONVERT[e] = fromAudio);
+const ext = f => f.name.split('.').pop().toLowerCase();
+const base = f => f.name.replace(/\.[^.]+$/, '');
+const out = (name, data) => ({ name, data });
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+let step = () => {};
+
+async function openPdf(file, password) {
+  await load('pdf');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
+  return pdfjsLib.getDocument({ data: await file.arrayBuffer(), password, isEvalSupported: false }).promise;
+}
+async function editable(file) {
+  await load('edit');
+  return PDFLib.PDFDocument.load(await file.arrayBuffer());
+}
+const saved = async (doc, name) => out(name, await doc.save());
+
+async function renderPages(file, scale, password) {
+  const src = await openPdf(file, password), pages = [];
+  for (let n = 1; n <= src.numPages; n++) {
+    const page = await src.getPage(n), view = page.getViewport({ scale }), size = page.getViewport({ scale: 1 });
+    const c = el('canvas', { width: view.width, height: view.height });
+    await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+    pages.push({ url: c.toDataURL('image/jpeg', .78), w: size.width, h: size.height });
+    step(n / src.numPages);
+  }
+  return pages;
+}
+async function imagePdf(pages) {
+  await load('edit');
+  const doc = await PDFLib.PDFDocument.create();
+  for (const p of pages) doc.addPage([p.w, p.h]).drawImage(await doc.embedJpg(p.url), { x: 0, y: 0, width: p.w, height: p.h });
+  return doc;
+}
+
+function pageList(text, total) {
+  const set = [];
+  for (const part of (text.trim() || `1-${total}`).split(',')) {
+    const m = part.trim().match(/^(\d+)(?:-(\d+))?$/);
+    if (!m || +m[1] < 1 || +(m[2] || m[1]) > total || +m[1] > +(m[2] || m[1])) throw new Error(`Halaman tidak valid. Dokumen punya ${total} halaman.`);
+    for (let n = +m[1]; n <= +(m[2] || m[1]); n++) set.push(n - 1);
+  }
+  return set;
+}
+async function copyInto(target, source, indices) {
+  (await target.copyPages(source, indices)).forEach(p => target.addPage(p));
+}
+
+// Operasi di tempat pada dokumen pdf-lib, dipakai alat tunggal dan alur kerja
+const OPS = {
+  rotate: (doc, o) => doc.getPages().forEach(p => p.setRotation(PDFLib.degrees((p.getRotation().angle + +o.angle) % 360))),
+  watermark: (doc, o) => doc.getPages().forEach(p => {
+    const { width, height } = p.getSize();
+    p.drawText(o.text, { x: width * .15, y: height * .3, size: width / 12, rotate: PDFLib.degrees(40), opacity: .22 });
+  }),
+  numbers: doc => doc.getPages().forEach((p, i, all) => p.drawText(`${i + 1} / ${all.length}`, { x: p.getWidth() / 2 - 14, y: 24, size: 11 })),
+  crop: (doc, o) => doc.getPages().forEach(p => {
+    const b = p.getCropBox(), m = +o.margin;
+    if (m < 0 || m * 2 >= Math.min(b.width, b.height)) throw new Error('Margin terlalu besar.');
+    p.setCropBox(b.x + m, b.y + m, b.width - 2 * m, b.height - 2 * m);
+  })
+};
+
+async function htmlToPdf(html, name) {
+  await load('canvas');
+  const frame = el('iframe', { sandbox: 'allow-same-origin', style: 'position:fixed;left:-9999px;width:794px;height:1123px' });
+  const ready = new Promise(ok => frame.onload = ok);
+  frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><style>body{font:14px/1.5 sans-serif;margin:48px;background:#fff;color:#000}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}img{max-width:100%}</style>${html}`;
+  document.body.append(frame);
+  try {
+    await ready;
+    const full = await html2canvas(frame.contentDocument.body, { scale: 1.5, windowWidth: 794 });
+    const slice = Math.floor(full.width * 1.4142), pages = [];
+    for (let y = 0; y < full.height; y += slice) {
+      const c = el('canvas', { width: full.width, height: slice }), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(full, 0, -y);
+      pages.push({ url: c.toDataURL('image/jpeg', .85), w: 595, h: 842 });
+    }
+    return saved(await imagePdf(pages), name);
+  } finally { frame.remove(); }
+}
+
+async function textLines(file) {
+  const src = await openPdf(file), pages = [];
+  for (let n = 1; n <= src.numPages; n++) {
+    const { items } = await (await src.getPage(n)).getTextContent(), rows = new Map();
+    for (const i of items.filter(i => i.str.trim())) {
+      const y = Math.round(i.transform[5] / 4);
+      rows.set(y, [...(rows.get(y) || []), i]);
+    }
+    pages.push([...rows].sort((a, b) => b[0] - a[0]).map(([, r]) => r.sort((a, b) => a.transform[4] - b.transform[4])));
+    step(n / src.numPages);
+  }
+  if (!pages.flat().length) throw new Error('Tidak ada teks. PDF hasil pindaian membutuhkan OCR.');
+  return pages;
+}
+
+async function toWord([f]) {
+  const pages = await textLines(f);
+  await load('zip');
+  const body = pages.map(p => p.map(r => `<w:p><w:r><w:t xml:space="preserve">${esc(r.map(i => i.str).join(' '))}</w:t></w:r></w:p>`).join('')).join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+  const zip = new JSZip(), pkg = 'http://schemas.openxmlformats.org/';
+  zip.file('[Content_Types].xml', `<Types xmlns="${pkg}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+  zip.file('_rels/.rels', `<Relationships xmlns="${pkg}package/2006/relationships"><Relationship Id="r1" Type="${pkg}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+  zip.file('word/document.xml', `<w:document xmlns:w="${pkg}wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`);
+  return [out(base(f) + '.docx', await zip.generateAsync({ type: 'blob' }))];
+}
+
+async function transcribe([f], o) {
+  const code = { Indonesia: 'indonesian', Inggris: 'english' }[o.lang];
+  const text = await fromAudio(f, { lang: code, model: 'Xenova/whisper-' + o.model, stamp: o.stamp }, (v, label) => {
+    $('msg').textContent = label; step(v);
+  });
+  return [out(base(f) + '.txt', text)];
+}
+
+const toMd = async f => {
+  if (!CONVERT[ext(f)]) throw new Error(`Format .${ext(f)} belum didukung.`);
+  return CONVERT[ext(f)](f, { range: '' }, step);
+};
+
+function sentences(text) { return text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || []; }
+async function summarize([f], o) {
+  const list = sentences((await toMd(f)).replace(/[#*|]|---/g, ' ')), freq = {};
+  const words = s => s.toLowerCase().match(/\p{L}{4,}/gu) || [];
+  list.forEach(s => words(s).forEach(w => freq[w] = (freq[w] || 0) + 1));
+  const score = s => words(s).reduce((t, w) => t + freq[w], 0) / Math.sqrt(words(s).length || 1);
+  const keep = new Set([...list].sort((a, b) => score(b) - score(a)).slice(0, +o.count));
+  return [out(base(f) + '-ringkasan.txt', list.filter(s => keep.has(s)).map(s => '- ' + s).join('\n'))];
+}
+async function translate([f], o) {
+  const text = await toMd(f);
+  $('msg').textContent = 'Memuat model terjemahan';
+  const { pipeline, env } = await import(NPM + '@xenova/transformers@2.17.2');
+  env.allowLocalModels = false;
+  const run = await pipeline('translation', 'Xenova/opus-mt-' + (o.dir === 'Indonesia ke Inggris' ? 'id-en' : 'en-id'));
+  const chunks = [''];
+  for (const s of sentences(text)) {
+    if ((chunks.at(-1) + s).length > 350) chunks.push('');
+    chunks[chunks.length - 1] += s + ' ';
+  }
+  const result = [];
+  for (const [i, c] of chunks.entries()) {
+    result.push((await run(c))[0].translation_text);
+    $('msg').textContent = 'Menerjemahkan'; step((i + 1) / chunks.length);
+  }
+  return [out(base(f) + '-terjemahan.txt', result.join('\n'))];
+}
+
+const single = (suffix, op) => async ([f], o) => { const d = await editable(f); op(d, o); return [await saved(d, `${base(f)}-${suffix}.pdf`)]; };
+const range = { k: 'pages', label: 'Halaman', value: '', hint: 'Semua, atau 1-3,5' };
+const angle = { k: 'angle', label: 'Sudut', choices: ['90', '180', '270'] };
+const mark = { k: 'text', label: 'Teks tanda air', value: 'RAHASIA' };
+const margin = { k: 'margin', label: 'Potong tiap sisi (pt)', value: '36', type: 'number' };
+const secret = { k: 'password', label: 'Kata sandi', type: 'password' };
+const place = [{ k: 'page', label: 'Halaman ke', value: '1', type: 'number' }, { k: 'x', label: 'Jarak dari kiri (pt)', value: '72', type: 'number' }, { k: 'y', label: 'Jarak dari bawah (pt)', value: '72', type: 'number' }];
+const onPage = (doc, o) => { const p = doc.getPages()[o.page - 1]; if (!p) throw new Error('Nomor halaman tidak ada.'); return p; };
+
+const TOOLS = [];
+const add = (id, cat, tag, name, desc, accept, run, opts = [], multi = false) => TOOLS.push({ id, cat, tag, name, desc, accept, run, opts, multi });
+
+add('pdf2word', 'Konversi', 'DOC', 'PDF ke Word', 'Teks per baris ke .docx. Gambar dan tata letak tidak ikut.', 'pdf', toWord);
+add('word2pdf', 'Konversi', 'PDF', 'Word ke PDF', 'Isi .docx dirender ulang ke A4. Tata letak bisa berbeda.', 'docx', async ([f]) => {
+  await load('mammoth');
+  return [await htmlToPdf((await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() })).value, base(f) + '.pdf')];
+});
+add('transcribe', 'Audio', 'TXT', 'Transkrip audio/video', 'Whisper di browser. Berkas panjang butuh waktu dan memori.', AUDIO, transcribe, [{ k: 'lang', label: 'Bahasa', choices: ['Indonesia', 'Inggris'] }, { k: 'model', label: 'Model', choices: ['tiny', 'base'] }, { k: 'stamp', label: 'Sertakan waktu', type: 'checkbox' }]);
+add('mic', 'Audio', 'MIC', 'Rekam langsung', 'Dikte lewat mikrofon.', '', null);
+add('doc2md', 'AI & Teks', 'MD', 'Dokumen ke .md', 'PDF, Word, Excel, CSV, PPT, HTML, atau TXT.', 'pdf docx xlsx xls csv pptx html txt', async files => {
+  const results = [];
+  for (const f of files) results.push(out(base(f) + '.md', await toMd(f)));
+  return results;
+}, [], true);
+
+add('merge', 'Atur', 'JOIN', 'Gabungkan PDF', 'Urutan mengikuti urutan berkas dipilih.', 'pdf', async files => {
+  await load('edit');
+  const all = await PDFLib.PDFDocument.create();
+  for (const f of files) { const d = await editable(f); await copyInto(all, d, d.getPageIndices()); }
+  return [await saved(all, 'gabungan.pdf')];
+}, [], true);
+add('split', 'Atur', 'CUT', 'Pisahkan PDF', 'Isi halaman untuk diambil, kosongkan untuk memecah semua.', 'pdf', async ([f], o) => {
+  const src = await editable(f), list = pageList(o.pages, src.getPageCount()), results = [];
+  for (const group of o.pages.trim() ? [list] : list.map(i => [i])) {
+    const d = await PDFLib.PDFDocument.create();
+    await copyInto(d, src, group);
+    results.push(await saved(d, `${base(f)}-${o.pages.trim() ? 'pilihan' : 'hal-' + (group[0] + 1)}.pdf`));
+  }
+  return results;
+}, [range]);
+
+add('compress', 'Optimalkan', 'ZIP', 'Kompres PDF', 'Halaman menjadi gambar, teks tidak bisa diseleksi lagi.', 'pdf', async ([f]) => {
+  const bytes = await (await imagePdf(await renderPages(f, 1.3))).save();
+  if (bytes.length >= f.size) throw new Error('Hasil tidak lebih kecil. Berkas asli sudah efisien.');
+  $('msg').textContent = `Ukuran turun ${Math.round((1 - bytes.length / f.size) * 100)}%.`;
+  return [out(base(f) + '-kecil.pdf', bytes)];
+});
+add('repair', 'Optimalkan', 'FIX', 'Perbaiki PDF', 'Susun ulang berkas yang rusak ringan.', 'pdf', async ([f]) => {
+  try { const d = await editable(f); return [await saved(d, base(f) + '-perbaikan.pdf')]; }
+  catch { return [await saved(await imagePdf(await renderPages(f, 1.5)), base(f) + '-perbaikan.pdf')]; }
+});
+
+add('pdf2ppt', 'Konversi', 'PPT', 'PDF ke PowerPoint', 'Satu halaman menjadi satu slide gambar.', 'pdf', async ([f]) => {
+  const pages = await renderPages(f, 1.6);
+  await load('pptx');
+  const deck = new PptxGenJS(), W = pages[0].w / 72, H = pages[0].h / 72;
+  deck.defineLayout({ name: 'P', width: W, height: H }); deck.layout = 'P';
+  pages.forEach(p => deck.addSlide().addImage({ data: p.url, x: 0, y: 0, w: W, h: H }));
+  return [out(base(f) + '.pptx', await deck.write({ outputType: 'blob' }))];
+});
+add('pdf2excel', 'Konversi', 'XLS', 'PDF ke Excel', 'Kolom ditebak dari jarak teks, periksa hasilnya.', 'pdf', async ([f]) => {
+  const pages = await textLines(f);
+  await load('xlsx');
+  const wb = XLSX.utils.book_new();
+  pages.forEach((p, n) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(p.map(row => {
+    const cells = []; let end = -99;
+    for (const i of row) {
+      if (i.transform[4] - end > 12) cells.push(i.str); else cells[cells.length - 1] += ' ' + i.str;
+      end = i.transform[4] + i.width;
+    }
+    return cells;
+  })), 'Hal ' + (n + 1)));
+  return [out(base(f) + '.xlsx', new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })]))];
+});
+add('excel2pdf', 'Konversi', 'PDF', 'Excel ke PDF', 'Tabel tiap sheet dirender ke A4.', 'xlsx xls csv', async ([f]) => {
+  await load('xlsx');
+  const wb = XLSX.read(await f.arrayBuffer());
+  return [await htmlToPdf(wb.SheetNames.map(n => `<h2>${esc(n)}</h2>` + XLSX.utils.sheet_to_html(wb.Sheets[n])).join(''), base(f) + '.pdf')];
+});
+add('ppt2pdf', 'Konversi', 'PDF', 'PowerPoint ke PDF', 'Hanya teks slide, tanpa desain dan gambar.', 'pptx', async ([f]) => [await htmlToPdf(`<pre style="white-space:pre-wrap;font-family:sans-serif">${esc(await fromSlides(f))}</pre>`, base(f) + '.pdf')]);
+add('pdf2jpg', 'Konversi', 'JPG', 'PDF ke JPG', 'Tiap halaman menjadi gambar.', 'pdf', async ([f]) => (await renderPages(f, 2)).map((p, i) => out(`${base(f)}-${i + 1}.jpg`, Uint8Array.from(atob(p.url.split(',')[1]), c => c.charCodeAt(0)))));
+add('jpg2pdf', 'Konversi', 'PDF', 'JPG ke PDF', 'Satu gambar per halaman, menerima JPG dan PNG.', 'jpg jpeg png', async files => {
+  await load('edit');
+  const doc = await PDFLib.PDFDocument.create();
+  for (const f of files) {
+    const img = await doc[ext(f) === 'png' ? 'embedPng' : 'embedJpg'](await f.arrayBuffer());
+    doc.addPage([img.width, img.height]).drawImage(img, { x: 0, y: 0 });
+  }
+  return [await saved(doc, 'gambar.pdf')];
+}, [], true);
+add('html2pdf', 'Konversi', 'PDF', 'HTML ke PDF', 'Berkas .html tanpa skrip dan aset luar.', 'html htm', async ([f]) => [await htmlToPdf(await f.text(), base(f) + '.pdf')]);
+add('pdfa', 'Konversi', 'PDF/A', 'PDF ke PDF/A', 'Belum tersedia: butuh mesin validasi di server.', '', null);
+
+add('edit', 'Edit', 'ABC', 'Edit PDF', 'Tambahkan teks baru di halaman. Teks lama tidak diubah.', 'pdf', single('edit', (d, o) => onPage(d, o).drawText(o.text, { x: +o.x, y: +o.y, size: 13 })), [{ k: 'text', label: 'Teks', value: '' }, ...place]);
+add('watermark', 'Edit', 'WM', 'Tanda air', 'Teks miring di semua halaman.', 'pdf', single('tanda-air', OPS.watermark), [mark]);
+add('rotate', 'Edit', 'ROT', 'Putar PDF', 'Putar semua halaman.', 'pdf', single('putar', OPS.rotate), [angle]);
+add('numbers', 'Edit', '123', 'Nomor halaman', 'Nomor di bagian bawah.', 'pdf', single('nomor', OPS.numbers));
+add('crop', 'Edit', 'CROP', 'Potong PDF', 'Pangkas margin semua halaman.', 'pdf', single('potong', OPS.crop), [margin]);
+add('forms', 'Edit', 'FORM', 'Formulir PDF', 'Isi kolom formulir yang ada.', 'pdf', async ([f]) => {
+  const d = await editable(f), form = d.getForm();
+  document.querySelectorAll('[data-field]').forEach(n => {
+    const field = form.getField(n.dataset.field);
+    if (n.type === 'checkbox') field[n.checked ? 'check' : 'uncheck']();
+    else if (n.value) field[field.setText ? 'setText' : 'select'](n.value);
+  });
+  return [await saved(d, base(f) + '-terisi.pdf')];
+});
+
+add('sign', 'Keamanan', 'TTD', 'Tanda tangani PDF', 'Gambar tanda tangan. Ini bukan sertifikat digital.', 'pdf', async ([f], o) => {
+  const d = await editable(f), pad = document.querySelector('.pad');
+  if (!pad.dataset.used) throw new Error('Gambar tanda tangan dulu di kotak.');
+  onPage(d, o).drawImage(await d.embedPng(pad.toDataURL()), { x: +o.x, y: +o.y, width: 160, height: 60 });
+  return [await saved(d, base(f) + '-ttd.pdf')];
+}, place);
+add('unlock', 'Keamanan', 'OPEN', 'Buka PDF terkunci', 'Perlu sandi yang Anda ketahui. Hasil berupa gambar.', 'pdf', async ([f], o) => [await saved(await imagePdf(await renderPages(f, 1.8, o.password)), base(f) + '-terbuka.pdf')], [secret]);
+const lock = (d, o) => { if (!o.password) throw new Error('Isi kata sandi.'); d.encrypt({ userPassword: o.password, ownerPassword: o.password }); };
+add('protect', 'Keamanan', 'LOCK', 'Proteksi PDF', 'Kunci dengan kata sandi.', 'pdf', single('terkunci', lock), [secret]);
+add('compare', 'Keamanan', 'A|B', 'Bandingkan PDF', 'Pilih dua PDF. Membandingkan baris teks.', 'pdf', async files => {
+  if (files.length !== 2) throw new Error('Pilih tepat dua PDF.');
+  const [a, b] = await Promise.all(files.map(async f => (await textLines(f)).flat().map(r => r.map(i => i.str).join(' '))));
+  const only = (x, y) => x.filter(l => !y.includes(l)).join('\n') || '(tidak ada)';
+  return [out('perbandingan.txt', `Hanya di ${files[0].name}:\n${only(a, b)}\n\nHanya di ${files[1].name}:\n${only(b, a)}`)];
+}, [], true);
+
+add('summary', 'AI & Teks', 'SUM', 'Perangkum dokumen', 'Memilih kalimat terpenting (ekstraktif, bukan AI generatif).', 'pdf docx txt md', summarize, [{ k: 'count', label: 'Jumlah kalimat', value: '7', type: 'number' }]);
+add('translate', 'AI & Teks', 'A文', 'Terjemahkan PDF', 'Model Opus-MT di browser, hasil teks.', 'pdf docx txt md', translate, [{ k: 'dir', label: 'Arah', choices: ['Inggris ke Indonesia', 'Indonesia ke Inggris'] }]);
+
+const STEPS = [['rotate', 'Putar', angle], ['crop', 'Potong', margin], ['watermark', 'Tanda air', mark], ['numbers', 'Nomor halaman'], ['lock', 'Proteksi', secret]];
+add('flow', 'Alur Kerja', 'FLOW', 'Alur kerja kustom', 'Jalankan beberapa langkah sekaligus, berurutan dari atas.', 'pdf', async ([f]) => {
+  const d = await editable(f), chosen = STEPS.filter(([id]) => $('use-' + id).checked);
+  if (!chosen.length) throw new Error('Pilih minimal satu langkah.');
+  for (const [id, , opt] of chosen) (id === 'lock' ? lock : OPS[id])(d, opt ? { [opt.k]: $('val-' + id).value } : {});
+  return [await saved(d, base(f) + '-alur.pdf')];
+});
+
+const COLORS = { Atur: '#C2410C', Optimalkan: '#15803D', Konversi: '#1D4ED8', Edit: '#7E22CE', Keamanan: '#BE123C', 'AI & Teks': '#0F766E', Audio: '#4A5FE0', 'Alur Kerja': '#475569' };
+const CATS = ['Dashboard', 'Audio', 'Konversi', 'Atur', 'Optimalkan', 'Edit', 'Keamanan', 'AI & Teks', 'Alur Kerja'];
+let category = 'Dashboard', files = [], results = [], stopMic = () => {};
+
+function card(t) {
+  return el('button', { className: 'card', disabled: !t.run && t.id !== 'mic', onclick: () => location.hash = t.id },
+    el('span', { className: 'ico', textContent: t.tag, style: `background:${COLORS[t.cat]}` }),
+    el('strong', { textContent: t.name }), el('small', { textContent: t.desc }));
+}
+function catalog() {
+  const q = $('search').value.trim().toLowerCase();
+  const filtering = q || category !== 'Dashboard';
+  $('hero').hidden = $('histBox').hidden = !!filtering;
+  const section = (title, list) => list.length ? [el('h2', { textContent: title }), el('div', { className: 'grid' }, ...list.map(card))] : [];
+  const match = TOOLS.filter(t => q ? `${t.name} ${t.desc}`.toLowerCase().includes(q) : category === 'Dashboard' || t.cat === category);
+  const quick = filtering ? [] : section('Akses cepat', ['pdf2word', 'word2pdf', 'transcribe', 'mic', 'doc2md'].map(id => TOOLS.find(t => t.id === id)));
+  const groups = CATS.slice(1).flatMap(c => section(c, match.filter(t => t.cat === c)));
+  $('catalog').replaceChildren(...quick, ...groups);
+  if (!match.length) $('catalog').append(el('p', { textContent: 'Tidak ada alat yang cocok. Coba kata lain.' }));
+}
+
+function field(o) {
+  if (o.type === 'checkbox') return el('label', {}, el('input', { type: 'checkbox', checked: true, name: o.k }), ' ' + o.label);
+  const input = o.choices ? el('select', { name: o.k }, ...o.choices.map(c => el('option', { textContent: c })))
+    : el('input', { name: o.k, type: o.type || 'text', value: o.value || '', placeholder: o.hint || '' });
+  return el('label', { className: 'opt' }, o.label, input);
+}
+
+function signaturePad() {
+  const c = el('canvas', { className: 'pad', width: 320, height: 120, ariaLabel: 'Area gambar tanda tangan' }), g = c.getContext('2d');
+  g.lineWidth = 2.5; g.lineCap = 'round';
+  const at = e => [e.offsetX * c.width / c.clientWidth, e.offsetY * c.height / c.clientHeight];
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...at(e)); };
+  c.onpointermove = e => { if (e.buttons) { g.lineTo(...at(e)); g.stroke(); c.dataset.used = 1; } };
+  return el('div', { className: 'row' }, c, el('button', { textContent: 'Hapus gambar', onclick: () => { g.clearRect(0, 0, 320, 120); delete c.dataset.used; } }));
+}
+
+async function pick(tool, list) {
+  const bad = list.find(f => !tool.accept.split(' ').includes(ext(f)));
+  if (bad) return $('msg').textContent = `${bad.name} tidak didukung. Gunakan .${tool.accept.replace(/ /g, ', .')}.`;
+  files = tool.multi ? list : list.slice(0, 1);
+  $('picked').textContent = files.map(f => f.name).join(', ');
+  $('run').disabled = !files.length; $('msg').textContent = '';
+  if (tool.id !== 'forms' || !files.length) return;
+  try {
+    const inputs = (await editable(files[0])).getForm().getFields().flatMap(f => {
+      const box = !!f.check;
+      if (!box && !f.setText && !f.select) return [];
+      const input = el('input', { type: box ? 'checkbox' : 'text' });
+      input.dataset.field = f.getName();
+      return [el('label', { className: 'opt' }, f.getName(), input)];
+    });
+    $('fields').replaceChildren(...inputs);
+    if (!inputs.length) $('msg').textContent = 'PDF ini tidak punya kolom formulir.';
+  } catch (e) { $('msg').textContent = e.message; }
+}
+
+const blobOf = r => r.data instanceof Blob ? r.data : new Blob([r.data]);
+function download(name, blob) {
+  const url = URL.createObjectURL(blob);
+  el('a', { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function textBox(name, value) {
+  const area = el('textarea', { value, ariaLabel: 'Hasil ' + name });
+  const copy = el('button', { textContent: 'Salin', onclick: async () => {
+    try { await navigator.clipboard.writeText(area.value); copy.textContent = 'Tersalin'; }
+    catch { area.select(); copy.textContent = 'Tekan Ctrl+C'; }
+  } });
+  return el('div', {}, area, el('div', { className: 'row' }, copy, el('button', { className: 'primary', textContent: 'Unduh ' + name, onclick: () => download(name, new Blob([area.value], { type: 'text/plain;charset=utf-8' })) })));
+}
+function show() {
+  const nodes = results.map(r => typeof r.data === 'string' ? textBox(r.name, r.data)
+    : el('div', { className: 'row' }, el('button', { className: 'primary', textContent: 'Unduh ' + r.name, onclick: () => download(r.name, blobOf(r)) })));
+  if (results.length > 1) nodes.unshift(el('button', { textContent: 'Unduh semua (.zip)', onclick: async () => {
+    try {
+      await load('zip');
+      const zip = new JSZip();
+      results.forEach((r, i) => zip.file(`${i + 1}-${r.name}`, r.data));
+      download('hasil.zip', await zip.generateAsync({ type: 'blob' }));
+    } catch (e) { $('msg').textContent = e.message; }
+  } }));
+  $('out').replaceChildren(...nodes);
+}
+
+const history_ = () => { try { return JSON.parse(localStorage.getItem('tu-log')) || []; } catch { return []; } };
+function log(row) {
+  const list = row ? [row, ...history_()].slice(0, 8) : [];
+  try { localStorage.setItem('tu-log', JSON.stringify(list)); } catch {}
+  renderLog(list);
+}
+function renderLog(list = history_()) {
+  $('hist').replaceChildren(...(list.length ? list.map(r => el('tr', {}, ...r.map(textContent => el('td', { textContent }))))
+    : [el('tr', {}, el('td', { colSpan: 3, textContent: 'Belum ada konversi. Pilih alat di atas untuk memulai.' }))]));
+  $('wipe').hidden = !list.length;
+}
+
+async function run(tool, button) {
+  const o = {};
+  $('form').querySelectorAll('[name]').forEach(n => o[n.name] = n.type === 'checkbox' ? n.checked : n.value);
+  const names = files.map(f => f.name).join(', ');
+  step = v => { if (v == null) $('bar').removeAttribute('value'); else $('bar').value = v; };
+  $('out').replaceChildren(); $('msg').textContent = 'Memproses'; step(null);
+  $('bar').hidden = false; button.disabled = $('back').disabled = true;
+  $('nav').inert = document.querySelector('.right').inert = true;
+  let status = 'Selesai';
+  try {
+    results = await tool.run(files, o);
+    if ($('msg').textContent === 'Memproses' || tool.id !== 'compress') $('msg').textContent = 'Selesai.';
+    show();
+  } catch (e) {
+    status = 'Gagal';
+    $('msg').textContent = /password/i.test(e.name + e.message) ? 'Kata sandi salah, atau PDF terkunci. Gunakan alat Buka PDF terkunci.'
+      : /WinAnsi/.test(e.message) ? 'Font PDF bawaan hanya mendukung huruf Latin.' : e.message;
+  }
+  log([names, tool.name, status]);
+  $('bar').hidden = true; button.disabled = $('back').disabled = false;
+  $('nav').inert = document.querySelector('.right').inert = false;
+}
+
+function micView() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return $('form').append(el('p', { textContent: 'Browser ini tidak mendukung Web Speech API. Gunakan Chrome atau Edge.' }));
+  const lang = el('select', { ariaLabel: 'Bahasa dikte' }, el('option', { value: 'id-ID', textContent: 'Indonesia' }), el('option', { value: 'en-US', textContent: 'Inggris' }));
+  const box = textBox('rekaman.txt', ''), area = box.querySelector('textarea'), live = el('p');
+  let rec, on = false;
+  const button = el('button', { className: 'primary', textContent: 'Mulai rekam' });
+  const stop = stopMic = () => { on = false; rec?.stop(); button.textContent = 'Mulai rekam'; lang.disabled = false; };
+  button.onclick = () => {
+    if (on) return stop();
+    rec = new SR(); Object.assign(rec, { lang: lang.value, continuous: true, interimResults: true });
+    rec.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) area.value += t.trim() + ' '; else interim += t;
+      }
+      live.textContent = interim;
+    };
+    rec.onerror = e => { if (e.error !== 'no-speech') { $('msg').textContent = 'Mikrofon gagal: ' + e.error + '. Periksa izin dan internet.'; stop(); } };
+    // Chrome menghentikan sesi setelah hening, jadi dimulai lagi selama masih merekam
+    rec.onend = () => { if (on) rec.start(); };
+    on = true; rec.start(); button.textContent = 'Berhenti'; lang.disabled = true;
+  };
+  $('form').append(el('div', { className: 'row' }, lang, button), el('p', { textContent: 'Catatan: Chrome mengirim suara ke server Google untuk mengenalinya.' }), live, box);
+}
+
+function route() {
+  stopMic();
+  const tool = TOOLS.find(t => t.id === location.hash.slice(1) && (t.run || t.id === 'mic'));
+  $('home').hidden = !!tool; $('work').hidden = !tool; $('search').hidden = !!tool;
+  $('form').replaceChildren(); $('out').replaceChildren(); $('msg').textContent = ''; files = [];
+  if (!tool) return catalog();
+  $('title').textContent = tool.name; $('desc').textContent = tool.desc; $('title').focus();
+  if (tool.id === 'mic') return micView();
+  const input = el('input', { type: 'file', multiple: tool.multi, accept: '.' + tool.accept.replace(/ /g, ',.') });
+  const drop = el('label', { className: 'drop' }, el('strong', { textContent: 'Seret berkas ke sini atau klik untuk memilih' }), el('p', { textContent: '.' + tool.accept.replace(/ /g, ' .') }), input, el('p', { id: 'picked' }));
+  input.onchange = () => pick(tool, [...input.files]);
+  drop.ondragover = () => drop.classList.add('over');
+  drop.ondragleave = e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over'); };
+  drop.ondrop = e => { drop.classList.remove('over'); if (!$('bar').hidden) return; pick(tool, [...e.dataTransfer.files]); };
+  const button = el('button', { id: 'run', className: 'primary', disabled: true, textContent: tool.name });
+  button.onclick = () => run(tool, button);
+  $('form').append(drop, el('div', { className: 'row' }, ...tool.opts.map(field)), el('div', { id: 'fields', className: 'row' }));
+  if (tool.id === 'sign') $('form').append(signaturePad());
+  if (tool.id === 'flow') STEPS.forEach(([id, label, opt]) => {
+    const value = opt && field(opt).querySelector('input,select');
+    if (value) { value.id = 'val-' + id; value.ariaLabel = opt.label; }
+    $('form').append(el('div', { className: 'row' }, el('label', {}, el('input', { type: 'checkbox', id: 'use-' + id }), ' ' + label), ...(value ? [value] : [])));
+  });
+  $('form').append(el('div', { className: 'row' }, button));
+}
+
+$('nav').append(...CATS.map(c => el('button', { textContent: c, onclick: () => {
+  category = c; $('search').value = '';
+  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', false));
+  [...$('nav').children][CATS.indexOf(c)].setAttribute('aria-current', 'page');
+  location.hash ? location.hash = '' : catalog();
+} })));
+$('nav').firstChild.setAttribute('aria-current', 'page');
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+$('search').oninput = catalog;
+$('back').onclick = () => location.hash = '';
+$('wipe').onclick = () => log(null);
+['dragover', 'drop'].forEach(t => addEventListener(t, e => e.preventDefault()));
+addEventListener('hashchange', route);
+renderLog(); route();
+</script>
+</body>
+</html>
